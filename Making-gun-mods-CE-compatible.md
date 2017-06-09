@@ -138,6 +138,13 @@ This comp handles fire and aim modes.
 **aiAimMode:** this is the aim mode AI pawns will default to.
 
 **aimedBurstShotCount:** this determines how many shots will be fired on burst fire mode. Should be a number between 1 and the verb's <burstShotCount>.
+## weaponTags
+```XML
+    <weaponTags>
+      <li>CE_MachineGun</li>
+    </weaponTags>
+```
+CE uses various weapon tags to determine things like which weapons can be used with a shield or which pawns can spawn with it. In the above example, CE_MachineGun marks it as an MG, meaning mercenary machine gunners can spawn with it. Other useful tags are CE_Sidearm, CE_Sidearm_Melee (which determine what weapons can spawn in a raider's inventory), CE_OneHandedWeapon (whether this can be used with a shield) and CE_SMG (raider rocketeers will use this as backup weapon).
 # Determining ingame stats
 To help mod makers create compatibility patches, we have created a 
 [spreadsheet](https://docs.google.com/spreadsheets/d/1xdLXgSCvnnZXlCE-UAHXgfqXZxn3hGmaQMjX7kza8xA/edit?usp=sharing) to calculate ingame stats from real-world data. Simply input your data into the 'Weapon Data' and 'Crafting Data' tabs, then extend the rows in the 'Ingame Stats' and 'Crafting Mats' tabs to get the data for your guns. Use the comments in the top row to get an explanation on each column.
