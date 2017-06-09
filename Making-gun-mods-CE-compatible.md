@@ -154,6 +154,6 @@ To help mod makers create compatibility patches, we have created a
 # Determining ammo
 If you're using a real-world gun, chances are the caliber it uses is already included in CE. To find out, open the Combat Extended mod folder and navigate to Defs/Ammo. There you will find the Defs for all ammo types currently in CE. If your caliber is there you can simply point your gun to that and it will automatically be enabled to show up on traders and crafting menus when users load CE with your mod.
 
-If your caliber is not yet part of CE, see [coming soon]
+If your caliber is not yet part of CE, see the page on [creating a caliber](https://github.com/NoImageAvailable/CombatExtended/wiki/Creating-a-caliber).
 # Submitting your patch
 You can create your compatibility patch as a set of xpath patches that modify your gun defs to conform with CE. You can then submit it to us on the forums or through GitHub and we'll include it as part of the main mod. Then if a user loads up your mod alongside CE it will automatically be patched to be compatible, eliminating the need for a separate mod.
