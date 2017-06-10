@@ -28,7 +28,9 @@ This is what you will put into CompAmmoUser when setting what caliber a weapon u
 
 **label:** this will be what is listed in a gun's info tab under what caliber it uses.
 
-**ammoTypes:** this maps an AmmoThing (what is actually spawned in the world, carried in inventory, etc.) to a projectile (what is fired when this ammo is loaded). The format for these is `<AmmoThingDefName>ProjectileDefName</AmmoThingDefName>`. Note that when the ammo system is toggled of every gun using this caliber will default to whichever projectile is defined first in this list, in this case that'd be FMJ ammo.
+**ammoTypes:** this maps an AmmoThing (what is actually spawned in the world, carried in inventory, etc.) to a projectile (what is fired when this ammo is loaded). The format for these is `<AmmoThingDefName>ProjectileDefName</AmmoThingDefName>`. 
+
+Note that when the ammo system is toggled of every gun using this caliber will default to whichever projectile is defined first in this list, in this case that'd be FMJ ammo.
 
 **Tip:** you can have multiple AmmoSets map the same AmmoThing to different projectiles. For example if your mod adds Old-West rifles and pistols using the same caliber, you can define two AmmoSets. Both use the same AmmoThing but the rifle one has faster/more damaging projectiles.
 ## Ammo
@@ -71,7 +73,7 @@ This is the actual object that will show up on the game map and can be bought fr
 
 **cookOffProjectile:** when bullet stacks take damage they cook off and start spraying bullets everywhere. This determines what projectile is fired on cook-off. For explosive shells leave this blank and use CompExplosiveCE instead.
 
-**Note: the above example derives from CE's own abstract def "SmallAmmoBase". These base classes contain shared data all CE ammo needs and you should derive from the same bases when making your own defs. This also applies to all the defs listed down below.
+**Note:** the above example derives from CE's own abstract def "SmallAmmoBase". These base classes contain shared data all CE ammo needs and you should derive from the same bases when making your own defs. This also applies to all the defs listed down below.
 ## Projectile
 ```XML
   <ThingDef Name="Base50BMGBullet" ParentName="BaseBullet" Abstract="true">
@@ -136,7 +138,9 @@ This is the actual object that will show up on the game map and can be bought fr
     <workAmount>5250</workAmount>
   </RecipeDef>
 ```
-These aren't changed from vanilla. However it is important that the name is *exactly* Make[YourAmmoDefName] or else the system won't be able to properly recognize it. Do not include recipe users, these are added automatically on game load. The output count should be different depending on the type of ammo, e.g. pistol and rifle ammo produces stacks of 500, high caliber ammo like the .50 BMG only 200, etc. Use CE's included recipes for a guideline on what makes sense for your caliber.
+These aren't changed from vanilla. However it is important that the name is *exactly* Make[YourAmmoDefName] or else the system won't be able to properly recognize it. Do not include recipe users, these are added automatically on game load. 
+
+The output count should be different depending on the type of ammo, e.g. pistol and rifle ammo produces stacks of 500, high caliber ammo like the .50 BMG only 200, etc. Use CE's included recipes for a guideline on what makes sense for your caliber.
 # Determining ammo and projectile stats
 Use this [spreadsheet](https://docs.google.com/spreadsheets/d/1xnculiiWbFeGnEncwAPJ-DI6EoxwB7Bpl_8KGtWhXbU/edit?usp=sharing) (make a local copy or download it, then edit on your end). Simply fill in your projectile's data in the input tab and use the stats tabs to calculate your values.
 # Submitting the caliber
