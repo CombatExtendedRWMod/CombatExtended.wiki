@@ -103,7 +103,10 @@ First up, you might notice that this gun does not have any of vanilla's Accuracy
 ```
 **VerbPropertiesCE:** every CE verb entry needs this set to this.
 
-**verbClass:** this is where CE shooting mechanics are hooked in. It is vital that you are using a CE verb here or else your gun will not work with CE mechanics at all. You can usually just change this to the CE version whatever vanilla verb you're using, i.e. Verb_LaunchProjectile->Verb_LaunchProjectileCE, Verb_Shoot->Verb_ShootCE, Verb_ShootOneUse->Verb_ShootCEOneUse.
+**verbClass:** this is where CE shooting mechanics are hooked in. It is vital that you are using a CE verb here or else your gun will not work with CE mechanics at all. You can usually just change this to the CE version whatever vanilla verb you're using, i.e. 
+Verb_LaunchProjectile->Verb_LaunchProjectileCE 
+Verb_Shoot->Verb_ShootCE 
+Verb_ShootOneUse->Verb_ShootCEOneUse
 
 **projectileDef:** this doesn't actually do anything in actual gameplay terms if your weapon has CompAmmoUser. Nevertheless it's a good idea to set this to the default projectile for your ammoSet because this will determine what the gun will list under damage in its info tab ingame.
 
