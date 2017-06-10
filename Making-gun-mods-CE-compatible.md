@@ -163,3 +163,5 @@ If you're using a real-world gun, chances are the caliber it uses is already inc
 If your caliber is not yet part of CE, see the page on [creating a caliber](https://github.com/NoImageAvailable/CombatExtended/wiki/Creating-a-caliber).
 # Submitting your patch
 You can create your compatibility patch as a set of xpath patches that modify your gun defs to conform with CE. You can then submit it to us on the forums or through GitHub and we'll include it as part of the main mod. Then if a user loads up your mod alongside CE it will automatically be patched to be compatible, eliminating the need for a separate mod.
+
+For information on how to create a patch for CE see the page on [creating an xpath patch](https://github.com/NoImageAvailable/CombatExtended/wiki/Creating-an-xpath-patch).
