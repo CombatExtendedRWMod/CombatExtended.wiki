@@ -28,7 +28,7 @@ This is what you will put into CompAmmoUser when setting what caliber a weapon u
 
 **label:** this will be what is listed in a gun's info tab under what caliber it uses.
 
-**ammoTypes:** this maps an AmmoThing (what is actually spawned in the world, carried in inventory, etc.) to a projectile (what is fired when this ammo is loaded). The format for these is <AmmoThingDefName>ProjectileDefName</AmmoThingDefName>. Note that when the ammo system is toggled of every gun using this caliber will default to whichever projectile is defined first in this list, in this case that'd be FMJ ammo.
+**ammoTypes:** this maps an AmmoThing (what is actually spawned in the world, carried in inventory, etc.) to a projectile (what is fired when this ammo is loaded). The format for these is `<AmmoThingDefName>ProjectileDefName</AmmoThingDefName>`. Note that when the ammo system is toggled of every gun using this caliber will default to whichever projectile is defined first in this list, in this case that'd be FMJ ammo.
 
 **Tip:** you can have multiple AmmoSets map the same AmmoThing to different projectiles. For example if your mod adds Old-West rifles and pistols using the same caliber, you can define two AmmoSets. Both use the same AmmoThing but the rifle one has faster/more damaging projectiles.
 ## Ammo
