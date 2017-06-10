@@ -107,7 +107,9 @@ This is the actual object that will show up on the game map and can be bought fr
 
 **armorPenetration:** this determines how well this projectile does against armor. As a rule, if a bullet's penetration matches the armor's deflection stat it will have a 50% chance to be deflected.
 
-**secondaryDamage:** this is applied alongside the primary damage. Note that CE uses secondary damage types with harmAllLayersUntilOutside set to false. This means that a bullet that penetrates the torso to hit the kidney will apply primary damage to both the torso and kidney, but secondary damage only to the kidney. This might or might not make sense for your type of ammo, so you'll have to decide for yourself.
+**secondaryDamage:** this is applied alongside the primary damage. 
+
+Note that CE uses secondary damage types with harmAllLayersUntilOutside set to false. This means that a bullet that penetrates the torso to hit the kidney will apply primary damage to both the torso and kidney, but secondary damage only to the kidney. This might or might not make sense for your type of ammo, so you'll have to decide for yourself.
 
 **Note:** if your projectile is supposed to cause an explosion (e.g. cannon shell) it will need to have CompProperties_ExplosiveCE defined for it. Do not use vanilla CompExplosive.
 ## Recipes
