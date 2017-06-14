@@ -68,5 +68,21 @@ Most of these work the same as in vanilla, with only a few changes:
 **meleeDamageDef:** CE adds a new DamageDef called Slash. Slash acts the same as scratch, except if it is deflected by armor it will still do blunt damage, whereas scratch will be nullified by armor completely. If your animal's Scratch verb has a lot of blunt force behind it (e.g. bear claws) this should be changed to Slash. For small animals like cats leave it as Scratch.
 
 **meleeArmorPenetration:** This determines how effective this attack will be against armor. As a rule of thumb, if penetration matches armor rating it will have a 50% chance of being deflected. For attacks that penetrate clothing it should be 0.1-0.15, at values of 0.4+ attacks will start penetrating low-quality steel plating.
+# Adding comps to humanlikes or Mechanoids
+If you're adding a humanlike (e.g. sentient Aliens) race or a new type of Mechanoid you need to add additional comps to your race def.
+```xml
+  <Operation Class="PatchOperationAdd">
+    <xpath>*/ThingDef[defName="Human"]/comps</xpath>
+    <value>
+      <li>
+        <compClass>CombatExtended.CompPawnGizmo</compClass>
+      </li>
+      <li Class="CombatExtended.CompProperties_Suppressable" />
+    </value>
+  </Operation>
+```
+**CompPawnGizmo:** allows displaying various pawn gizmos such as ranged weapons' ammo display. This should be on anything that can hold a gun, including Mechanoids.
+
+**CompSuppressable:** handles suppression mechanic. This should be on anything with fear reactions to gunfire, e.g. sentient Aliens. Leave this out for things that don't care about incoming fire, e.g. Mechanoids, terminators, robots, etc.
 # Submitting your patch
 Once you have created your xpath patch you can submit it to us through github or on the forums for inclusion in the main CE mod.
