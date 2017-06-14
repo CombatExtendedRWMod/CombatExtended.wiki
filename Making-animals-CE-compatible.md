@@ -41,6 +41,7 @@ In order to integrate animals with the CE system you need to do two things: add 
   </Operation>
 ```
 **MeleeDodgeChance:** how evasive this animal is in combat.
+
 **MeleeCritChance:** how likely your animal is to score a knockdown.
 
 To calculate the dodge and crit chances for your animals, use [this spreadsheet](https://docs.google.com/spreadsheets/d/1zV-1nAOS0FfkF7CuGLfdgC-0HzRa2PMerMMFoxoXbMo/edit?usp=sharing).
