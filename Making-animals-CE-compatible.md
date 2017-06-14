@@ -1,0 +1,72 @@
+If your mod adds new animals they will need to be patched to work with the new melee and projectile system. Here is a guide on what settings you need to set and how to calculate them.
+# Setting race stats
+**MoveSpeed:** This should roughly be IRL speed in kilometers per hour divided by 10, e.g. if your animal has a top speed of 55kp/h its MoveSpeed stat should be 5.5. Extreme outliers might need to be adjusted downwards/upwards at your discretion.
+
+**ArmorRating:** Especially tough animals like bears or rhinos should have natural armor against blunt and sharp damage. For reference, a bear in CE has 0.13 blunt and 0.15 sharp armor rating. Your animals shouldn't exceed 0.2 or so by much unless you want them to deflect handgun rounds.
+
+**BaseBodySize:** To calculate this, use the your animal's height in meters, divide by its body shape's height multiplier (see below) and divide the result by 1.75. For example if we say a muffalo stands at 1.85m tall, its quadruped body type has a height multiplier of 0.5 its body size would be: `1.85 / 0.5 / 1.75 ~= 2.11` (round results to second decimal).
+
+If you only know your animal's length use the same formula but use the body shape width multiplier instead of height.
+
+**BaseHealthScale:** For most animals, this should be the same as health scale. If an animal is especially fragile/tough it should be offset, e.g. birds get only 80% of their body size in health scale, bears get 120%.
+# Setting body shape
+All CE animals will produce an error unless they have the RacePropertiesExtension mod extension with a valid body shape specified. The body shape determines the dimensions of your animal's hit box, if left unspecified they will be treated as a 1x1 cube by the game.
+
+```xml
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>*/ThingDef[defName="Muffalo"]</xpath>
+    <value>
+      <li Class="CombatExtended.RacePropertiesExtensionCE">
+        <bodyShape>Quadruped</bodyShape>
+      </li>
+    </value>
+  </Operation>
+```
+You can find all the currently included body shapes in CE's Defs/Bodies/BodyShapes.xml file. As of time of this writing they are:
+- Humanoid: For anything that is shaped like a human, e.g. humans (who'd have thought?), monkeys, terminators, etc.
+- Quadruped: Quadruped animals that whose height is about 50% legs and 50% body. Most vanilla animals like Muffalo, deer, etc. fall into this category.
+- QuadrupedLow: Quadruped animals whose legs don't lift them off the ground very much, e.g. hares, squirrels, etc.
+- Serpentine: Animals that have especially long and thin bodies, such as snakes and iguanas.
+- Birdlike: animals with relatively cuboid bodies and long necks, e.g. birds, Thrumbos.
+# Melee system integration
+In order to integrate animals with the CE system you need to do two things: add stats for melee dodge and crit and change the natural verbs to CE ones.
+### Adding melee stats
+```xml
+  <Operation Class="PatchOperationAdd">
+    <xpath>*/ThingDef[defName="Muffalo"]/statBases</xpath>
+    <value>
+      <MeleeDodgeChance>0.12</MeleeDodgeChance>
+      <MeleeCritChance>0.27</MeleeCritChance>
+    </value>
+  </Operation>
+```
+**MeleeDodgeChance:** how evasive this animal is in combat.
+**MeleeCritChance:** how likely your animal is to score a knockdown.
+
+To calculate the dodge and crit chances for your animals, use [this spreadsheet](https://docs.google.com/spreadsheets/d/1zV-1nAOS0FfkF7CuGLfdgC-0HzRa2PMerMMFoxoXbMo/edit?usp=sharing).
+### Adding verbs
+```xml
+  <Operation Class="PatchOperationReplace">
+    <xpath>*/ThingDef[defName="Muffalo"]/verbs</xpath>
+    <value>
+      <verbs>
+        <li Class="CombatExtended.VerbPropertiesCE">
+          <verbClass>CombatExtended.Verb_MeleeAttackCE</verbClass>
+          <defaultCooldownTime>1.65</defaultCooldownTime>
+          <meleeDamageBaseAmount>20</meleeDamageBaseAmount>
+          <meleeDamageDef>Blunt</meleeDamageDef>
+          <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+          <meleeArmorPenetration>0.13</meleeArmorPenetration>
+        </li>
+      </verbs>
+    </value>
+  </Operation>
+```
+Most of these work the same as in vanilla, with only a few changes:
+**verbClass:** This needs to be set to Verb_MeleeAttackCE for your animal to use the new melee system.
+
+**meleeDamageDef:** CE adds a new DamageDef called Slash. Slash acts the same as scratch, except if it is deflected by armor it will still do blunt damage, whereas scratch will be nullified by armor completely. If your animal's Scratch verb has a lot of blunt force behind it (e.g. bear claws) this should be changed to Slash. For small animals like cats leave it as Scratch.
+
+**meleeArmorPenetration:** This determines how effective this attack will be against armor. As a rule of thumb, if penetration matches armor rating it will have a 50% chance of being deflected. For attacks that penetrate clothing it should be 0.1-0.15, at values of 0.4+ attacks will start penetrating low-quality steel plating.
+# Submitting your patch
+Once you have created your xpath patch you can submit it to us through github or on the forums for inclusion in the main CE mod.
