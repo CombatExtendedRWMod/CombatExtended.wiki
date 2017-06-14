@@ -85,5 +85,23 @@ If you're adding a humanlike (e.g. sentient Aliens) race or a new type of Mechan
 **CompPawnGizmo:** allows displaying various pawn gizmos such as ranged weapons' ammo display. This should be on anything that can hold a gun, including Mechanoids.
 
 **CompSuppressable:** handles suppression mechanic. This should be on anything with fear reactions to gunfire, e.g. sentient Aliens. Leave this out for things that don't care about incoming fire, e.g. Mechanoids, terminators, robots, etc.
+# Adding inventory support
+If your custom pawn defs are inheriting from vanilla's BasePawn (or any abstract def named BasePawn for that matter) this should happen automatically. If not you'll need to manually add inventory support to your pawn.
+```xml
+  <Operation Class="PatchOperationReplace">
+    <xpath>*/ThingDef[@Name="BasePawn"]/inspectorTabs/li[.="ITab_Pawn_Gear"]</xpath>
+    <value>
+      <li>CombatExtended.ITab_Inventory</li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>*/ThingDef[@Name="BasePawn"]/comps</xpath>
+    <value>
+      <li Class="CombatExtended.CompProperties_Inventory" />
+    </value>
+  </Operation>
+```
+If your pawn is using vanilla's ITab_Pawn_Gear you need to replace it with CE's ITab_Inventory in order for the weight/bulk bars to show up. Beyond that all you need to do is add CompInventory to your pawn, no further configuration needed.
 # Submitting your patch
 Once you have created your xpath patch you can submit it to us through github or on the forums for inclusion in the main CE mod.
