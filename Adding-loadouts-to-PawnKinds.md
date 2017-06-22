@@ -65,7 +65,7 @@ Intended use is for pawns which generate with heavy weapons like rocket launcher
 
 **sidearms:** this is a list of sidearm options a pawn can generate in addition to his primary/forced sidearm.
 
-### Order of generation
+## Order of generation
 Items are generated as such:
 1. All vanilla primary weapon/apparel/fixed inventory
 2. Forced sidearm with ammo (if specified)
