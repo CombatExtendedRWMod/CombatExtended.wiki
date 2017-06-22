@@ -103,5 +103,7 @@ If your custom pawn defs are inheriting from vanilla's BasePawn (or any abstract
   </Operation>
 ```
 If your pawn is using vanilla's ITab_Pawn_Gear you need to replace it with CE's ITab_Inventory in order for the weight/bulk bars to show up. Beyond that all you need to do is add CompInventory to your pawn, no further configuration needed.
+
+Note that if your humanlike has his own pawnKindDef that can spawn as visitor/raider/etc. it might need custom loadout data added. For further info on how to do this, see the page on [adding loadouts to PawnKinds](https://github.com/NoImageAvailable/CombatExtended/wiki/Adding-loadouts-to-PawnKinds)
 # Submitting your patch
 Once you have created your xpath patch you can submit it to us through github or on the forums for inclusion in the main CE mod.
