@@ -49,9 +49,13 @@ If you're adding a new pawn kind that can spawn as an NPC/raider/etc. you might 
 ```
 CE injects the data for loadout generation via the DefModExtension LoadoutPropertiesExtension. All parameters here are optional but not specifying a primaryMagazineCount might leave your pawn without ammo.
 
-**primaryMagazineCount:** How many magazines to create for the primary weapon. CE weapons spawn initially unloaded and will then select a random ammo type compatible with the primary, load it and generate this amount of spare magazines. Note that for one-time use weapons like grenades and rocket launchers this will instead create additional copies of the weapon.
+**primaryMagazineCount:** How many magazines to create for the primary weapon. CE weapons spawn initially unloaded and will then select a random ammo type compatible with the primary, load it and generate this amount of spare magazines.
 
-**forcedSidearm:** this sidearm will always be generated before anything else. Generation works the same as vanilla primary weapon generation regarding money and weapon tags. Intended use is for pawns which generate with heavy weapons like rocket launchers and should generate a backup weapon before filling their inventory to capacity with primary weapon ammo.
+Note that for one-time use weapons like grenades and rocket launchers this will instead create additional copies of the weapon.
+
+**forcedSidearm:** this sidearm will always be generated before anything else. Generation works the same as vanilla primary weapon generation regarding money and weapon tags.
+
+Intended use is for pawns which generate with heavy weapons like rocket launchers and should generate a backup weapon before filling their inventory to capacity with primary weapon ammo.
 
 **shieldMoney:** the money-range that can be spent on shields. Works same as vanilla weapon/apparel money.
 
