@@ -18,6 +18,7 @@ This operation reports success if the given mod is currently loaded. The intende
     <AmmoUser></AmmoUser>
     <FireModes></FireModes>
     <weaponTags></weaponTags>
+    <researchPrerequisite></researchPrerequisite>
   </Operation>
 ```
 This operation is intended as a shorthand to cut down on copy-paste when patching guns for CE compatibility by combining frequently used functions into one operation.
@@ -36,6 +37,7 @@ This operation is intended as a shorthand to cut down on copy-paste when patchin
 
 **weaponTags:** this appends the listed tags to the gun's def. If the gun def doesn't have a weaponTags node yet it will add one. Does not affect existing tags.
 
+**researchPrerequisite:** if this is specified it will override recipeMaker's research prerequisite. For post-WWII era firearms the prerequisite should be CE_AdvancedFirearms, unless your gun has its own prerequisite (such as charge shot) or is very simple in construction (e.g. a modern-day revolver).
 ## Example
 Here is an example of what your patch should look like, using a hypothetical compatibility patch for the High Caliber mod:
 ```xml
@@ -86,6 +88,7 @@ Here is an example of what your patch should look like, using a hypothetical com
           <li>CE_AI_Pistol</li>
           <li>CE_OneHandedWeapon</li>
         </weaponTags>
+        </researchPrerequisite>CE_AdvancedFirearms</researchPrerequisite>
       </li>
 
       <!-- SVU -->
@@ -123,6 +126,7 @@ Here is an example of what your patch should look like, using a hypothetical com
         <weaponTags>
           <li>CE_AI_Rifle</li>
         </weaponTags>
+        </researchPrerequisite>CE_AdvancedFirearms</researchPrerequisite>
       </li>
 
       <!-- etc.. -->
