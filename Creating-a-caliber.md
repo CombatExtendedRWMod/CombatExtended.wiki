@@ -69,6 +69,8 @@ This is the actual object that will show up on the game map and can be bought fr
 
 **tradeTags:** if you want traders to stock your ammo, use CE_AutoEnableTrade. If you want players to be able to craft your ammo, use CE_AutoEnableCrafting.
 
+Note: CE_AutoEnableCrafting will automatically look for a recipe with `defName = Make[ammoThingDefName]`, e.g. MakeAmmo_50BMG_FMJ. By default all recipes are added to the loading bench, if you want your recipe to go to a different work bench you need to append the defName to the tag, e.g. CE_AutoEnableCrafting_TableMachining would add your recipe to the machining table. If you want the recipe to be available at multiple benches you can specify multiple tags for each.
+
 **ammoClass:** the general class of ammo. For all currently possible types see the files in Defs/Ammo/AmmoCategoryDefs
 
 **cookOffProjectile:** when bullet stacks take damage they cook off and start spraying bullets everywhere. This determines what projectile is fired on cook-off. For explosive shells leave this blank and use CompExplosiveCE instead.
