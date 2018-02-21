@@ -29,7 +29,7 @@ You can find all the currently included body shapes in CE's Defs/Bodies/BodyShap
 - Serpentine: Animals that have especially long and thin bodies, such as snakes and iguanas.
 - Birdlike: animals with relatively cuboid bodies and long necks, e.g. birds, Thrumbos.
 # Melee system integration
-In order to integrate animals with the CE system you need to do two things: add stats for melee dodge and crit and change the natural verbs to CE ones.
+In order to integrate animals with the CE system you need to do two things: add stats for melee dodge and crit and change the natural tools to CE ones.
 ### Adding melee stats
 ```xml
   <Operation Class="PatchOperationAdd">
@@ -45,30 +45,36 @@ In order to integrate animals with the CE system you need to do two things: add 
 **MeleeCritChance:** how likely your animal is to score a knockdown.
 
 To calculate the dodge and crit chances for your animals, use [this spreadsheet](https://docs.google.com/spreadsheets/d/1zV-1nAOS0FfkF7CuGLfdgC-0HzRa2PMerMMFoxoXbMo/edit?usp=sharing).
-### Adding verbs
+
+To calculate the armor penetration of your animals' attacks, use [this spreadsheet](https://docs.google.com/spreadsheets/d/1ERsVVGYNgIOhIKUr-6B-iYdbvQ21LYMJu8iflfKkVRo/edit?usp=sharing). This is also relevant to melee weapons.
+
+### Adding tools
 ```xml
   <Operation Class="PatchOperationReplace">
     <xpath>*/ThingDef[defName="Muffalo"]/verbs</xpath>
     <value>
-      <verbs>
-        <li Class="CombatExtended.VerbPropertiesCE">
-          <verbClass>CombatExtended.Verb_MeleeAttackCE</verbClass>
-          <defaultCooldownTime>1.65</defaultCooldownTime>
-          <meleeDamageBaseAmount>20</meleeDamageBaseAmount>
-          <meleeDamageDef>Blunt</meleeDamageDef>
-          <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
-          <meleeArmorPenetration>0.13</meleeArmorPenetration>
-        </li>
-      </verbs>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+	  <label>head</label>
+	  <capacities>
+	    <li>Blunt</li>
+          </capacities>
+	  <power>18</power>
+	  <cooldownTime>1.65</cooldownTime>
+	  <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+	  <commonality>0.2</commonality>
+	  <armorPenetration>0.178</armorPenetration>
+	</li>
+      </tools>
     </value>
   </Operation>
 ```
 Most of these work the same as in vanilla, with only a few changes:
-**verbClass:** This needs to be set to Verb_MeleeAttackCE for your animal to use the new melee system.
+**li Class:** This needs to be set to ToolCE for your animal to use the new melee system.
 
-**meleeDamageDef:** CE adds a new DamageDef called Slash. Slash acts the same as scratch, except if it is deflected by armor it will still do blunt damage, whereas scratch will be nullified by armor completely. If your animal's Scratch verb has a lot of blunt force behind it (e.g. bear claws) this should be changed to Slash. For small animals like cats leave it as Scratch.
+**capacities:** CE adds a new DamageDef called Slash. Slash acts the same as scratch, except if it is deflected by armor it will still do blunt damage, whereas scratch will be nullified by armor completely. If your animal's Scratch tool has a lot of blunt force behind it (e.g. bear claws) this should be changed to Slash. For small animals like cats leave it as Scratch.
 
-**meleeArmorPenetration:** This determines how effective this attack will be against armor. As a rule of thumb, if penetration matches armor rating it will have a 50% chance of being deflected. For attacks that penetrate clothing it should be 0.1-0.15, at values of 0.4+ attacks will start penetrating low-quality steel plating.
+**meleeArmorPenetration:** This determines how effective this attack will be against armor. As a rule of thumb, if penetration matches armor rating it will have a 50% chance of being deflected. The spreadsheet linked above calculates armor piercing based on damage type and amount.
 # Adding comps to humanlikes or Mechanoids
 If you're adding a humanlike (e.g. sentient Aliens) race or a new type of Mechanoid you need to add additional comps to your race def.
 ```xml
