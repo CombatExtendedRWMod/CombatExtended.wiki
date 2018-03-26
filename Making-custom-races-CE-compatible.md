@@ -29,7 +29,7 @@ You can find all the currently included body shapes in CE's Defs/Bodies/BodyShap
 - Serpentine: Animals that have especially long and thin bodies, such as snakes and iguanas.
 - Birdlike: animals with relatively cuboid bodies and long necks, e.g. birds, Thrumbos.
 # Melee system integration
-In order to integrate animals with the CE system you need to do two things: add stats for melee dodge and crit and change the natural tools to CE ones.
+In order to integrate animals with the CE system you need to do two things: add stats for melee dodge, critical and parry chances, and change the natural tools to CE ones.
 ### Adding melee stats
 ```xml
   <Operation Class="PatchOperationAdd">
@@ -37,6 +37,7 @@ In order to integrate animals with the CE system you need to do two things: add 
     <value>
       <MeleeDodgeChance>0.12</MeleeDodgeChance>
       <MeleeCritChance>0.27</MeleeCritChance>
+      <MeleeParryChance>0.20</MeleeParryChance>
     </value>
   </Operation>
 ```
@@ -44,7 +45,9 @@ In order to integrate animals with the CE system you need to do two things: add 
 
 **MeleeCritChance:** how likely your animal is to score a knockdown.
 
-To calculate the dodge and crit chances for your animals, use [this spreadsheet](https://docs.google.com/spreadsheets/d/1zV-1nAOS0FfkF7CuGLfdgC-0HzRa2PMerMMFoxoXbMo/edit?usp=sharing).
+**MeleeParryChance:** the animal's ability to 'parry' blows and how difficult their attacks are to parry.
+
+To calculate the dodge, crit and parry chances for your animals, use [this spreadsheet](https://docs.google.com/spreadsheets/d/1gRO61yXiKxXuxvugUk0O5LVtaxzLHVcPOT-Qx8XpuBg/edit?usp=sharing).
 
 To calculate the armor penetration of your animals' attacks, use [this spreadsheet](https://docs.google.com/spreadsheets/d/1ERsVVGYNgIOhIKUr-6B-iYdbvQ21LYMJu8iflfKkVRo/edit?usp=sharing). This is also relevant to melee weapons.
 
@@ -70,6 +73,7 @@ To calculate the armor penetration of your animals' attacks, use [this spreadshe
   </Operation>
 ```
 Most of these work the same as in vanilla, with only a few changes:
+
 **li Class:** This needs to be set to ToolCE for your animal to use the new melee system.
 
 **capacities:** CE adds a new DamageDef called Slash. Slash acts the same as scratch, except if it is deflected by armor it will still do blunt damage, whereas scratch will be nullified by armor completely. If your animal's Scratch tool has a lot of blunt force behind it (e.g. bear claws) this should be changed to Slash. For small animals like cats leave it as Scratch.
