@@ -6,7 +6,7 @@ https://docs.google.com/spreadsheets/d/1xdLXgSCvnnZXlCE-UAHXgfqXZxn3hGmaQMjX7kza
 ### Ammunition
 https://docs.google.com/spreadsheets/d/1xnculiiWbFeGnEncwAPJ-DI6EoxwB7Bpl_8KGtWhXbU/edit?usp=sharing
 
-### Melee weapon damage
+### Melee tool armor piercing (races and weapons)
 https://docs.google.com/spreadsheets/d/1ERsVVGYNgIOhIKUr-6B-iYdbvQ21LYMJu8iflfKkVRo/edit?usp=sharing
 
 ### Race stats
