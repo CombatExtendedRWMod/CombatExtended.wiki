@@ -156,7 +156,7 @@ CE uses various weapon tags to determine things like which weapons can be used w
 - CE_SMG: raider rocketeers will use this as backup weapon
 # Determining ingame stats
 To help mod makers create compatibility patches, we have created a 
-[spreadsheet](https://docs.google.com/spreadsheets/d/1xdLXgSCvnnZXlCE-UAHXgfqXZxn3hGmaQMjX7kza8xA/edit?usp=sharing) to calculate ingame stats from real-world data. Simply input your data into the 'Weapon Data' and 'Crafting Data' tabs, then extend the rows in the 'Ingame Stats' and 'Crafting Mats' tabs to get the data for your guns. Use the comments in the top row to get an explanation on each column.
+[spreadsheet](https://docs.google.com/spreadsheets/d/1H3suKJz7VvQ-hH1MLLjFQ5ZzPAxqP3naEB0fygTpgOI/edit?usp=sharing) to calculate ingame stats from real-world data. Simply input your data into the 'Weapon Data' and 'Crafting Data' tabs, then extend the rows in the 'Ingame Stats' and 'Crafting Mats' tabs to get the data for your guns. Use the comments in the top row to get an explanation on each column.
 # Determining ammo
 If you're using a real-world gun, chances are the caliber it uses is already included in CE. To find out, open the Combat Extended mod folder and navigate to Defs/Ammo. There you will find the Defs for all ammo types currently in CE. If your caliber is there you can simply point your gun to that and it will automatically be enabled to show up on traders and crafting menus when users load CE with your mod.
 
